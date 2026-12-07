@@ -1,0 +1,6 @@
+SET number1 = 20
+SET number2 = 5
+PRINT number1 + number2
+PRINT number1 - number2
+PRINT number1 * number2
+PRINT number1 / number2

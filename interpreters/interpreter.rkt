@@ -1,0 +1,32 @@
+#lang racket
+(define declare "SET")
+(define output "PRINT")
+(define prefix? #f)
+(define integer-division? #f)
+(define continue? #f)
+(define (execute program)
+  (define vars (make-hash))
+  (define (value t)
+    (if (regexp-match? #px"^-?[0-9]+$" t) (string->number t)
+        (hash-ref vars t (lambda () (error 'Lang "Undefined variable: ~a" t)))))
+  (define decl-rx (pregexp (string-append "^" declare "\\s+([A-Za-z_][A-Za-z_0-9]*)\\s*=\\s*(-?[0-9]+)$")))
+  (let/ec stop
+    (for ([raw (in-list (string-split program "\n" #:trim? #f))] [n (in-naturals 1)])
+      (define line (string-trim raw))
+      (unless (string=? line "")
+        (with-handlers ([exn:fail? (lambda (e) (printf "Error on line ~a: ~a\n" n (exn-message e)) (unless continue? (stop (void))))])
+          (define d (regexp-match decl-rx line))
+          (cond [d (hash-set! vars (second d) (string->number (third d)))]
+                [(string-prefix? line (string-append output " "))
+                 (define expr (string-trim (substring line (+ 1 (string-length output)))))
+                 (define m (regexp-match (if prefix? #px"^(ADD|SUBTRACT|MULTIPLY|DIVIDE)\\(\\s*(-?[0-9]+|[A-Za-z_][A-Za-z_0-9]*)\\s*,\\s*(-?[0-9]+|[A-Za-z_][A-Za-z_0-9]*)\\s*\\)$" #px"^(-?[0-9]+|[A-Za-z_][A-Za-z_0-9]*)\\s*([+*/-])\\s*(-?[0-9]+|[A-Za-z_][A-Za-z_0-9]*)$") expr))
+                 (unless m (error 'Lang "Invalid expression"))
+                 (define op (if prefix? (hash-ref (hash "ADD" "+" "SUBTRACT" "-" "MULTIPLY" "*" "DIVIDE" "/") (second m)) (third m)))
+                 (define a (value (if prefix? (third m) (second m))))
+                 (define b (value (fourth m)))
+                 (define result (cond [(equal? op "+") (+ a b)] [(equal? op "-") (- a b)] [(equal? op "*") (* a b)] [else (when (zero? b) (error 'Lang "Division by zero")) (if integer-division? (quotient a b) (if (zero? (remainder a b)) (quotient a b) (exact->inexact (/ a b))))]))
+                 (printf "~a: ~a\n" (hash-ref (hash "+" "Addition" "-" "Subtraction" "*" "Multiplication" "/" "Division") op) result)]
+                [else (error 'Lang "Invalid statement")]))))))
+(module+ main
+  (define args (current-command-line-arguments))
+  (if (= (vector-length args) 1) (execute (file->string (vector-ref args 0))) (displayln "Usage: racket interpreter.rkt program.lang")))

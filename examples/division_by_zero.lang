@@ -1,0 +1,3 @@
+SET number1 = 20
+SET number2 = 0
+PRINT number1 / number2

@@ -1,0 +1,13 @@
+const components = [
+ ['Lexical Structure','Defines the keywords, identifiers, literals and tokens recognized by the language.','Which keywords should declare and display values?',[['SET / PRINT','SET x = 20; PRINT x + 5'],['LET / SHOW','LET x = 20; SHOW x + 5']],true],
+ ['Syntax','Defines the rules for arranging tokens into valid instructions.','How should arithmetic expressions be written?',[['Infix expressions','PRINT x + y'],['Prefix calls','PRINT ADD(x, y)']],true],
+ ['Semantics','Defines what instructions mean when executed.','How should division behave?',[['Exact division','5 / 2 produces 2.5'],['Integer division','5 / 2 produces 2 (truncates toward zero)']],true],
+ ['Data Types','Defines the kinds of values a language supports.','What types should future versions support?',[['Integers first','Integer literals and numeric results'],['Extended types','Integers, strings and booleans planned']],false],
+ ['Variables and Scope','Defines how names are declared and where they are accessible.','Which scope model should be used?',[['Global scope','All variables are accessible throughout a program'],['Local scope','Function-local variables planned']],false],
+ ['Operators','Defines operations performed on values.','Which operator set should the language support?',[['Arithmetic','Addition, subtraction, multiplication, division'],['Extended operators','Arithmetic plus future comparison and logic']],false],
+ ['Control Flow','Defines the order in which instructions execute.','How should execution be controlled?',[['Sequential','Execute instructions from top to bottom'],['Conditions and loops','Future IF and WHILE statements']],false],
+ ['Functions','Defines reusable blocks of code, parameters and return values.','What function model should be designed?',[['Built-in operations','Use built-in arithmetic operations'],['User-defined functions','Future named functions with parameters']],false],
+ ['Memory Management','Defines how values are allocated and released.','How should memory be managed?',[['Automatic','Host runtime manages stored values'],['Explicit control','Future manual allocation and release']],false],
+ ['Libraries','Defines reusable functionality available to programs.','Which library strategy should be used?',[['Core operations','Arithmetic and output built into the interpreter'],['Modules','Future importable math and utility modules']],false],
+ ['Error Handling','Defines how invalid instructions and runtime failures are reported.','How should errors be handled?',[['Stop on error','Report the line and stop execution'],['Continue on error','Report the line and continue executing']],true]
+];
